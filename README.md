@@ -25,4 +25,4 @@
   ```bash
   docker run -d -p 3000:80 reactvite
   ```
-* Successfully hosted production React frontend through nginx inside Docker container.
+* Successfully hosted production React frontend through nginx inside Docker container!
