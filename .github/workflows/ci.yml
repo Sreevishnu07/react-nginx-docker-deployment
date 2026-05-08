@@ -19,7 +19,17 @@ jobs:
         run: docker run -d -p 3000:80 --name reactTest reactvite
 
       - name: Check application
-        run: curl http://localhost:3000
+        run: |
+          for i in {1..10}; do
+            if curl -f http://localhost:3000; then
+              echo "React is ready.."
+              exit 0
+            fi
+            echo "Waitig for react.."
+            sleep 2
+          done
+          echo "React run failed!!"
+          exit 1
 
   build-push:
     runs-on: ubuntu-latest
